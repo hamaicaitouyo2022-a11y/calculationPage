@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="./assets/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/style.css" rel="stylesheet">
+
+  <title>TS1投与量計算機</title>
+</head>
+
+<body class="bg-light">
+
+  <div class="container">
+    <main>
+      <div class="py-5 text-center">
+        <h2>TS1投与量計算機</h2>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col col-lg-7 col-md-9 col-sm-12">
+          <h4>TS1投与量計算機</h4>
+          <p><strong>患者さんの情報を入力してください。</strong></p>
+          <form class="needs-validation fs-4 lh-lg">
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">性別</div>
+              <div class="col-5">
+                <div class="form-check form-check-inline">
+                  <input id="gender1" name="gender" type="radio" value="1" class="form-check-input" checked required>
+                  <label class="form-check-label" for="gender1">男性</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input id="gender2" name="gender" type="radio" value="0" class="form-check-input" required>
+                  <label class="form-check-label" for="gender2">女性</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">年齢</div>
+              <div class="col-5">
+                <input type="number" class="form-control form-control-lg text-center" id="age" name="age"
+                  value="" required min="0" max="200">
+              </div>
+              <div class="col-3">歳</div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">身長</div>
+              <div class="col-5">
+                <input type="number" class="form-control form-control-lg text-center" id="height" name="height"
+                  value="" required min="1" max="300">
+              </div>
+              <div class="col-3">cm</div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">体重</div>
+              <div class="col-5">
+                <input type="number" class="form-control form-control-lg text-center" id="weight" name="weight"
+                  value="" required min="0" max="300">
+              </div>
+              <div class="col-3">kg</div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end fs-5">血清クレアチニン値</div>
+              <div class="col-5">
+                <input type="number" class="form-control form-control-lg text-center" id="scr" name="scr" maxlength="5"
+                  value="" required>
+              </div>
+              <div class="col-3">mg/dL</div>
+            </div>
+
+            <button class="w-100 btn btn-primary btn-lg my-5" type="button">次へ進む→</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col col-lg-8 col-md-10 col-sm-12">
+          <h4>単独投与（胃癌術後補助化学療法を含む）</h4>
+          <p class="text-danger"><strong>※クレアチニンクリアランスを考慮して、投与開始量をご検討ください※</strong></p>
+
+          <div class="row my-4 overflow-hidden">
+            <div class="col-4">
+              <h5>■初回基準量</h5>
+              <p class="h-75 border border-3 color-first-60mg text-center">
+                <span class="fs-1">60</span>
+                <span class="fs-6">mg/回</span>
+              </p>
+            </div>
+            <div class="col-8 row gy-2 fs-5 text-center">
+              <div class="col-6">身長 <span class="border-bottom border-primary border-5 fs-3"> 165 </span> cm</div>
+              <div class="col-6">体重 <span class="border-bottom border-primary border-5 fs-3"> 65 </span> kg</div>
+              <div class="col-12 fs-3 text-center">
+                体表面積 <span class="border fs-1">　1.674　</span> m<sup>2</sup>
+              </div>
+            </div>
+          </div>
+
+          <div class="row my-4">
+            <table class="table table-bordered text-center">
+              <tr class="table-primary">
+                <th>体表面積</th>
+                <th colspan="2">初回基準量(1回投与量)</th>
+              </tr>
+              <tr>
+                <td>1.25m<sup>2</sup> 未満</td>         <td>40mg/回</td>  <td>20mg✕2個</td>
+              </tr>
+              <tr>
+                <td>1.25m<sup>2</sup> ～1.5m<sup>2</sup> 未満</td>  <td>50mg/回</td>  <td>25mg✕2個</td>
+              </tr>
+              <tr class="flash-area">
+                <td>1.5m<sup>2</sup> 以上</td>          <td>60mg/回</td>  <td>20mg✕3個</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="row my-4 overflow-hidden">
+            <div class="col-4">
+              <h5>■投与開始量</h5>
+              <p class="h-75 border border-3 color-amount-80 text-center">
+                <span class="fs-3">初回基準量</span>
+                <br>
+                <span>(必要に応じて1段階減量)</span>
+              </p>
+            </div>
+            <div class="col-8 row gy-2 fs-5 text-center">
+              <div class="col-6"> <span class="border-bottom border-primary border-5 fs-3"> 男性 </span>　<span class="border-bottom border-primary border-5 fs-3"> 60 </span> 歳</div>
+              <div class="col-6">体重 <span class="border-bottom border-primary border-5 fs-3">　65　</span> kg</div>
+              <div class="col-12">血清クレアチニン値 <span class="border-bottom border-primary border-5 fs-3">　1　</span> mg/dL</div>
+              <div class="col-12 fs-4 row gy-2 gx-2">
+                <div class="col-6">クレアチニンクリアランス推定値</div>
+                <div class="col-4"><span class="border fs-1">　72.2　</span></div>
+                <div class="col-2">mL/min</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row my-4">
+            <table class="table table-bordered text-center">
+              <tr class="table-primary">
+                <th nowrap>クレアチニンクリアランス(mL/min)</th>
+                <th nowrap>80以上</th>
+                <th nowrap class="flash-area text-danger">80＞ ≧60</th>
+                <th nowrap>60＞ ≧30</th>
+              </tr>
+              <tr>
+                <td nowrap>投与開始量</td>
+                <td nowrap>初回基準量</td>
+                <td class="flash-area">初回基準量（必要に応じて1段階減量＃）</td>
+                <td>原則として1段階以上の減量＃ (30～40未満は2段階減量＃が望ましい)</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="row my-4">
+            <div class="col-7">
+              <p>※： 適正使用基準に回復するまで投与延期することが望ましく、本剤の投与を必要とする場合には頻回に検査し、慎重に観察しながら投与してください。</p>
+              <p>＃： 最低投与量は40mg/回</p>
+            </div>
+            <div class="col-5">
+              <div class="border border-danger bg-danger text-white text-center fs-5">投与不可</div>
+              <div class="border border-danger text-danger text-center fs-5">クレアチニンクリアランス 30mL/min 未満</div>
+            </div>
+          </div>
+
+          <button class="w-100 btn btn-primary btn-lg my-5" type="button">←はじめのページへ戻る</button>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="my-5 text-muted text-center text-small">
+      <p class="mb-1">&copy; 2022 浜松医科大学外科学第二講座 All rights reserved.</p>
+      <ul class="list-inline">
+        <li class="list-inline-item"><a href="#">ページ１</a></li>
+        <li class="list-inline-item"><a href="#">ページ２</a></li>
+        <li class="list-inline-item"><a href="#">ページ３</a></li>
+      </ul>
+      <p class="mb-1">ver 1.0</p>
+    </footer>
+  </div>
+
+  <script src="./assets/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</body>
+
+</html>

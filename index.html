@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link href="./assets/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/style.css?ver=20230110" rel="stylesheet">
+
+  <title>BBT式によるS-1投与量の算出</title>
+</head>
+
+<body class="bg-light">
+
+  <div class="container">
+    <main>
+      <div class="py-5 text-center">
+        <h2>BBT式によるS-1投与量の算出</h2>
+        <p>本ウェブサイトはJSPS科研費JP22K15337の助成により制作しました。</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div id="input-area" class="col col-lg-7 col-md-9 col-sm-12">
+          <h5><strong>患者さんの情報を入力してください。</strong></h5>
+          <form id="main-form" class="needs-validation fs-4 lh-lg">
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">性別</div>
+              <div class="col-5">
+                <div class="form-check form-check-inline">
+                  <input id="gender1" name="gender" type="radio" value="1" class="form-check-input" checked required>
+                  <label class="form-check-label" for="gender1">男性</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input id="gender2" name="gender" type="radio" value="0" class="form-check-input" required>
+                  <label class="form-check-label" for="gender2">女性</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">年齢</div>
+              <div class="col-5">
+                <input type="number" class="form-control form-control-lg text-center" id="age" name="age"
+                  value="" required min="0" max="200">
+              </div>
+              <div class="col-3">歳</div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">身長</div>
+              <div class="col-5">
+                <input type="number" class="form-control form-control-lg text-center" id="height" name="height"
+                step="0.1" value="" required min="1" max="300">
+              </div>
+              <div class="col-3">cm</div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">体重</div>
+              <div class="col-5">
+                <input type="number" class="form-control form-control-lg text-center" id="weight" name="weight"
+                step="0.1" value="" required min="0" max="300">
+              </div>
+              <div class="col-3">kg</div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end fs-5">血清クレアチニン値</div>
+              <div class="col-5">
+                <input type="number" class="form-control form-control-lg text-center" id="scr" name="scr" maxlength="5"
+                step="0.001" value="" required min="0.001">
+              </div>
+              <div class="col-3">mg/dL</div>
+            </div>
+
+            <div class="row g-6 my-4">
+              <div class="col-4 text-end">目的</div>
+              <div class="col-8">
+                <div class="col form-check form-check-inline">
+                  <input id="patient-no" name="patient" type="radio" value="0" class="form-check-input" checked required>
+                  <label class="form-check-label fs-5" for="patient-no">算出のみ</label>
+                </div>
+                <div class="col form-check form-check-inline">
+                  <input id="patient-yes" name="patient" type="radio" value="1" class="form-check-input" required>
+                  <label class="form-check-label fs-5" for="patient-yes">算出された投与量を実際に投与する</label>
+                </div>
+              </div>
+              <div class="col-12 fs-6 text-center">（BBT式での利用実態に関するデータを収集しています）</div>
+            </div>
+
+            <div class="row justify-content-center">
+              <div class="col-5">
+                <button id="btn-next" class="w-100 btn btn-primary btn-lg my-4" type="button">投与量を計算→</button>  
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="result-area" class="row justify-content-center">
+        <div class="col col-lg-8 col-md-10 col-sm-12">
+
+          <div class="row my-3 overflow-hidden">
+            <h5>■患者情報</h5>
+            <div class="col-12 row gy-2 fs-5 text-center">
+              <div class="row row-cols-auto justify-content-center">
+                <div class="col">
+                  <span class="border-bottom border-primary border-5 fs-3"> <span id="result-gender">男性</span> </span>
+                  <span class="border-bottom border-primary border-5 fs-3"> <span id="result-age">60</span> </span> 歳
+                </div>
+                <div class="col">身長 <span class="border-bottom border-primary border-5 fs-3"> <span id="result-height">165</span> </span> cm</div>
+                <div class="col">体重 <span class="border-bottom border-primary border-5 fs-3"> <span id="result-weight">65</span> </span> kg</div>
+                <div class="col mb-4">
+                  血清クレアチニン値 <span class="border-bottom border-primary border-5 fs-3"> <span id="result-scr">1</span> </span> mg/dL
+                </div>
+              </div>
+              <div class="col-12 fs-3 text-center">
+                体表面積 <span class="border fs-1">　<span id="result-bsa">1.674</span>　</span> m<sup>2</sup>
+                <p class="fs-6">(DuBois式)</p>
+              </div>
+              <div class="col-12 fs-4 text-center text-nowrap">
+                クレアチニンクリアランス推算値 <span class="border fs-1 px-3"><span id="result-clcr">72.2</span></span> mL/min
+                <p class="fs-6"> (Cockcroft-Gault式)</p>
+              </div>
+          </div>
+          </div>
+
+          <div class="row my-4">
+            <div class="col-8">
+              <h5>■投与量（製剤規格に合わせた量）</h5>
+            </div>
+          </div>
+          <div class="row justify-content-center my-4 overflow-hidden">
+            <div class="col-7">
+              <p class="h-80 border border-3 color-amount-80 text-center">
+                <span id="result-s1" class="fs-1">60</span> <span class="fs-4">mg/日</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="row my-4">
+            <div class="col-4">
+              <h5>■推奨用量</h5>
+            </div>
+          </div>
+          <div class="row justify-content-center my-4 overflow-hidden">
+            <div class="col-7">
+              <p class="h-60 border border-3 color-amount-70 text-center">
+                <span id="result-dose" class="fs-3">60</span> <span class="fs-6">mg/日</span>
+              </p>
+            </div>
+            <div class="col-12 fs-3 text-end">
+              <p class="mx-5 h-60 border border-3 color-amount-70 fs-5 text-center">
+                BBT式： 推奨用量(mg/日) = 1.4478 &times (14.5 + 8.23 &times 性別 [0=女性 1=男性] + 0.301 &times クレアチニンクリアランス推算値) &times 体表面積
+              </p>
+            </div>
+          </div>
+          <div class="row justify-content-center my-4">
+            <div class="col-12">
+              <table class="table border text-center table-bordered">
+                <thead>
+                  <tr>
+                    <th scope="col">推奨用量(mg/日)</th>
+                    <th scope="col">投与量(mg/日)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr id="recommended-dosage-40">
+                    <td>推奨用量 &lt; 45 mg/日</td>
+                    <td>40 mg/日（分１、朝のみ）</td>
+                  </tr>
+                  <tr id="recommended-dosage-50">
+                    <td>45 mg/日 ≦ 推奨用量 &lt; 55 mg/日</td>
+                    <td>50 mg/日（分１、朝のみ）</td>
+                  </tr>
+                  <tr id="recommended-dosage-60">
+                    <td>55 mg/日 ≦ 推奨用量 &lt; 70 mg/日</td>
+                    <td>60 mg/日（分１、朝のみ）</td>
+                  </tr>
+                  <tr id="recommended-dosage-80">
+                    <td>70 mg/日 ≦ 推奨用量 &lt; 90 mg/日</td>
+                    <td>80 mg/日（分２）</td>
+                  </tr>
+                  <tr id="recommended-dosage-100">
+                    <td>90 mg/日 ≦ 推奨用量 &lt; 110 mg/日</td>
+                    <td>100 mg/日（分２）</td>
+                  </tr>
+                  <tr id="recommended-dosage-120">
+                    <td>110 mg/日 ≦ 推奨用量 &lt; 125 mg/日</td>
+                    <td>120 mg/日（分２）</td>
+                  </tr>
+                  <tr id="recommended-dosage-130">
+                    <td>125 mg/日 ≦ 推奨用量 &lt; 135 mg/日</td>
+                    <td>130 mg/日（分２）</td>
+                  </tr>
+                  <tr id="recommended-dosage-140">
+                    <td>135 mg/日 ≦ 推奨用量 &lt; 145 mg/日</td>
+                    <td>140 mg/日（分２）</td>
+                  </tr>
+                  <tr id="recommended-dosage-150">
+                    <td>145 mg/日 ≦ 推奨用量</td>
+                    <td>150 mg/日（分２）</td>
+                </tbody>
+              </table> 
+            </div>
+          </div>
+          <div class="row my-4">
+            <div class="col-8">
+              <h5>■ノモグラム（推奨1日用量）</h5>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6" id="figure3A">
+              <img src="./assets/img/figure3A.png" class="img-fluid" alt="figure3A" >
+            </div>
+            <div class="col-6" id="figure3B">
+              <img src="./assets/img/figure3B.png" class="img-fluid" alt="figure3A">
+            </div>
+          </div>
+          <div class="row my-4">
+            <div class="col-4">
+              <h5>■参考文献</h5>
+            </div>
+          </div>
+          <div class = "row justify-content-center">
+            <div>
+              <ol class = "col-12 row references">
+                <li class = "fs-6">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/26304171/">Booka E. et al. Development of an S-1 dosage formula based on renal function by a prospective pharmacokinetic study. Gastric cancer. 2016;19:876-86.</a>
+                </li>
+                <li class = "fs-6">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/33277781/">Takeuchi M. et al. Prospective evaluation and refinement of an S-1 dosage formula based on renal function for clinical application. Cancer science. 2021;112:751-9.</a>
+                </li>
+                <li class = "fs-6">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/35357635/">Booka E. et al. Evaluation of clinical validity of an S-1 dosage formula based on renal function using data of the SPIRITS and the G-SOX trials. Gastric cancer. 2022;25:770-82.</a>
+                </li>
+              </ol>
+            </div>
+          </div>
+          <button id="btn-back" class="w-100 btn btn-primary btn-lg my-5" type="button">←はじめのページへ戻る</button>
+        </div>
+      </div>
+    </main>
+    
+    <p class="text-center">注：動作確認はしていますが、実際の臨床使用に際しては医師の責任においてご利用ください。</p>
+    <footer class="my-3 text-muted text-center text-small">
+      <p class="mb-1">&copy; 2023 浜松医科大学外科学第二講座 All rights reserved.</p>
+      <p class="mb-1">ver 1.0 (2023年1月10日)</p>
+    </footer>
+  </div>
+
+  <script src="./assets/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.1.slim.min.js" integrity="sha256-w8CvhFs7iHNVUtnSP0YKEg00p9Ih13rlL9zGqvLdePA=" crossorigin="anonymous"></script>
+  <script src="./assets/js/main_obfuscated.js"></script>
+
+</body>
+
+</html>
